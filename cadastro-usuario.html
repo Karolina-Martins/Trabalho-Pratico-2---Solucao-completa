@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro · Harry Potter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top cabecalho">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="imgs/HP-logo.png" alt="Harry Potter" height="80px">
+                </a>
+                <div class="navbar-nav ms-auto">
+                    <a class="nav-link cabecalhocor" href="index.html"><strong>Início</strong></a>
+                    <a class="nav-link cabecalhocor" href="login.html"><strong>Login</strong></a>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content d-flex align-items-center justify-content-center" style="min-height: 100vh;">
+        <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-4">
+                    <div class="card-form">
+                        <h2 class="form-titulo">⚡ Criar conta</h2>
+                        <p class="form-subtitulo">Preencha os campos abaixo para se cadastrar</p>
+                        <hr class="divisor">
+
+                        <div id="msgErro" class="msg-erro" style="display:none;"></div>
+                        <div id="msgSucesso" class="msg-sucesso" style="display:none;"></div>
+
+                        <label class="form-label-hp">Login</label>
+                        <input type="text" id="inputLogin" class="input-hp" placeholder="Escolha um nome de usuário">
+
+                        <label class="form-label-hp">Nome</label>
+                        <input type="text" id="inputNome" class="input-hp" placeholder="Seu nome completo">
+
+                        <label class="form-label-hp">Email</label>
+                        <input type="email" id="inputEmail" class="input-hp" placeholder="seu@email.com">
+
+                        <label class="form-label-hp">Senha</label>
+                        <input type="password" id="inputSenha" class="input-hp" placeholder="Mínimo 6 caracteres">
+
+                        <button class="btn-hp-primary w-100 mt-2" onclick="tentarCadastro()">Cadastrar</button>
+
+                        <hr class="divisor">
+                        <p class="form-link">Já tem conta? <a href="login.html" class="link-hp">Entrar</a></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="rodape mt-5 py-4 text-center">
+        <p class="mb-2">© 2026 Harry Potter. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="auth.js"></script>
+    <script>
+        function tentarCadastro() {
+            const login = document.getElementById('inputLogin').value.trim();
+            const nome = document.getElementById('inputNome').value.trim();
+            const email = document.getElementById('inputEmail').value.trim();
+            const senha = document.getElementById('inputSenha').value.trim();
+            const msgErro = document.getElementById('msgErro');
+            const msgSucesso = document.getElementById('msgSucesso');
+
+            msgErro.style.display = 'none';
+            msgSucesso.style.display = 'none';
+
+            if (!login || !nome || !email || !senha) {
+                msgErro.textContent = 'Preencha todos os campos!';
+                msgErro.style.display = 'block';
+                return;
+            }
+            if (senha.length < 6) {
+                msgErro.textContent = 'A senha deve ter pelo menos 6 caracteres!';
+                msgErro.style.display = 'block';
+                return;
+            }
+
+            const resultado = cadastrarUsuario(login, nome, email, senha);
+            if (resultado.sucesso) {
+                msgSucesso.textContent = 'Cadastro realizado! Redirecionando para o login...';
+                msgSucesso.style.display = 'block';
+                setTimeout(() => window.location.href = 'login.html', 2000);
+            } else {
+                msgErro.textContent = resultado.mensagem;
+                msgErro.style.display = 'block';
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Personagens · Harry Potter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top cabecalho">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="imgs/HP-logo.png" alt="Harry Potter" height="80px">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav me-auto">
+                        <a class="nav-link cabecalhocor" href="index.html"><strong>Início</strong></a>
+                        <a class="nav-link cabecalhocor" href="index.html#filmes"><strong>Filmes</strong></a>
+                        <a class="nav-link cabecalhocor" href="personagens.html"><strong>Personagens</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdmin" href="cadastro.html" style="display:none"><strong>Filmes (Admin)</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdminPersonagens" href="cadastro-personagens.html" style="display:none"><strong>Personagens (Admin)</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkFavoritos" href="favoritos.html" style="display:none"><strong>Favoritos</strong></a>
+                    </div>
+                    <div class="navbar-nav ms-auto align-items-center">
+                        <a class="nav-link cabecalhocor" id="linkCadastroU" href="cadastro-usuario.html"><strong>Cadastre-se</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkLogin" href="login.html"><strong>Login</strong></a>
+                        <span class="nav-link" id="nomeUsuario" style="color:#c9a227;"></span>
+                        <a class="nav-link" id="linkLogout" href="#" style="display:none; color:#e55;" onclick="fazerLogout()"><strong>Sair</strong></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container py-5">
+
+            <div class="text-center mb-4">
+                <span class="filmes-tag">🧙 Cadastro de Personagens</span>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <div class="card-form">
+                        <div id="msgFeedback" style="display:none;"></div>
+
+                        <input type="hidden" id="personagemIdEdicao">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label-hp">Nome do Personagem</label>
+                                <input type="text" id="inputNome" class="input-hp" placeholder="Ex: Harry Potter">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label-hp">Casa</label>
+                                <select id="inputCasa" class="input-hp">
+                                    <option value="">Selecione...</option>
+                                    <option value="Grifinória">Grifinória</option>
+                                    <option value="Sonserina">Sonserina</option>
+                                    <option value="Lufa-Lufa">Lufa-Lufa</option>
+                                    <option value="Corvinal">Corvinal</option>
+                                    <option value="Sem casa">Sem casa</option>
+                                </select>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">Ator / Atriz</label>
+                                <input type="text" id="inputAtor" class="input-hp" placeholder="Ex: Daniel Radcliffe">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">Aparece em</label>
+                                <input type="text" id="inputFilme" class="input-hp" placeholder="Ex: Toda a saga">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-hp">Varinha</label>
+                                <input type="text" id="inputVarinha" class="input-hp" placeholder="Ex: Azevinho e pena de Fênix, 28 cm">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-hp">Descrição</label>
+                                <textarea id="inputDescricao" class="input-hp" rows="3" placeholder="Breve descrição do personagem..."></textarea>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-hp">URL da Imagem</label>
+                                <input type="text" id="inputImagem" class="input-hp" placeholder="imgs/HP.jpg ou URL externa">
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn-hp-primary flex-grow-1" onclick="salvarPersonagem()">Inserir</button>
+                            <button class="btn-hp-secondary flex-grow-1" onclick="alterarPersonagem()">Alterar</button>
+                            <button class="btn-hp-danger flex-grow-1" onclick="excluirPersonagem()">Excluir</button>
+                            <button class="btn-hp-outline" onclick="limparFormulario()">Limpar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-3">
+                <span class="filmes-tag">📋 Personagens Cadastrados</span>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-11">
+                    <div class="tabela-wrapper">
+                        <table class="tabela-crud">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Nome</th>
+                                    <th>Ator / Atriz</th>
+                                    <th>Casa</th>
+                                    <th>Filme</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaPersonagens"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="rodape mt-5 py-4 text-center">
+        <p class="mb-2">© 2026 Harry Potter. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="auth.js"></script>
+    <script src="js/cadastro-personagens.js"></script>
+</body>
+</html>

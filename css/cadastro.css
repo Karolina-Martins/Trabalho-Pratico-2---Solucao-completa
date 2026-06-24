@@ -1,0 +1,95 @@
+.tabela-wrapper {
+    overflow-x: auto;
+    border-radius: 6px;
+    border: 1px solid rgba(201,162,39,0.25);
+}
+
+.tabela-crud {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.88rem;
+    color: #f4ecd8;
+    background: rgba(0,0,0,0.5);
+}
+
+.tabela-crud thead {
+    background: rgba(201,162,39,0.15);
+}
+
+.tabela-crud th {
+    color: #c9a227;
+    font-size: 0.75rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(201,162,39,0.3);
+    white-space: nowrap;
+}
+
+.tabela-crud td {
+    padding: 9px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    vertical-align: middle;
+}
+
+.tabela-crud tbody tr:hover {
+    background: rgba(201,162,39,0.06);
+}
+
+.btn-tabela-editar {
+    background: transparent;
+    border: 1px solid rgba(201,162,39,0.4);
+    color: #c9a227;
+    font-size: 0.8rem;
+    padding: 4px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-tabela-editar:hover {
+    background: rgba(201,162,39,0.15);
+}
+
+.btn-hp-secondary {
+    background: rgba(100,150,255,0.1);
+    border: 1px solid #6699ff;
+    color: #6699ff;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-hp-secondary:hover { background: rgba(100,150,255,0.2); }
+
+.btn-hp-danger {
+    background: rgba(220,50,50,0.1);
+    border: 1px solid #e55;
+    color: #e55;
+    font-size: 0.9rem;
+    font-weight: 600;
+    padding: 9px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-hp-danger:hover { background: rgba(220,50,50,0.2); }
+
+.btn-hp-outline {
+    background: transparent;
+    border: 1px solid rgba(201,162,39,0.3);
+    color: #b0a090;
+    font-size: 0.9rem;
+    padding: 9px 16px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+.btn-hp-outline:hover { background: rgba(255,255,255,0.05); }
+
+textarea.input-hp {
+    resize: vertical;
+    min-height: 80px;
+    font-family: inherit;
+}

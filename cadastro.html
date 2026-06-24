@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cadastro de Filmes · Harry Potter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/cadastro.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top cabecalho">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="imgs/HP-logo.png" alt="Harry Potter" height="80px">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav me-auto">
+                        <a class="nav-link cabecalhocor" href="index.html"><strong>Início</strong></a>
+                        <a class="nav-link cabecalhocor" href="index.html#filmes"><strong>Filmes</strong></a>
+                        <a class="nav-link cabecalhocor" href="personagens.html"><strong>Personagens</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdmin" href="cadastro.html" style="display:none"><strong>Cadastro</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkFavoritos" href="favoritos.html" style="display:none"><strong>Favoritos</strong></a>
+                    </div>
+                    <div class="navbar-nav ms-auto align-items-center">
+                        <a class="nav-link cabecalhocor" id="linkCadastroU" href="cadastro-usuario.html"><strong>Cadastre-se</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkLogin" href="login.html"><strong>Login</strong></a>
+                        <span class="nav-link" id="nomeUsuario" style="color:#c9a227;"></span>
+                        <a class="nav-link" id="linkLogout" href="#" style="display:none; color:#e55;" onclick="fazerLogout()"><strong>Sair</strong></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container py-5">
+
+            <div class="text-center mb-4">
+                <span class="filmes-tag">🎬 Cadastro de Filmes</span>
+            </div>
+
+            <div class="row justify-content-center mb-5">
+                <div class="col-lg-8">
+                    <div class="card-form">
+                        <div id="msgFeedback" style="display:none;"></div>
+
+                        <input type="hidden" id="filmeIdEdicao">
+
+                        <div class="row g-3">
+                            <div class="col-md-8">
+                                <label class="form-label-hp">Título</label>
+                                <input type="text" id="inputTitulo" class="input-hp" placeholder="Nome do filme">
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label-hp">Ano</label>
+                                <input type="number" id="inputAno" class="input-hp" placeholder="Ex: 2001">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">Diretor</label>
+                                <input type="text" id="inputDiretor" class="input-hp" placeholder="Nome do diretor">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">Duração</label>
+                                <input type="text" id="inputDuracao" class="input-hp" placeholder="Ex: 152 min">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-hp">Sinopse</label>
+                                <textarea id="inputSinopse" class="input-hp" rows="3" placeholder="Resumo do filme..."></textarea>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">URL da Imagem (capa)</label>
+                                <input type="text" id="inputImagem" class="input-hp" placeholder="imgs/nome.jpg">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label-hp">URL da Imagem (carrossel)</label>
+                                <input type="text" id="inputImagemCarrossel" class="input-hp" placeholder="imgs/nome_carrossel.jpg">
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label-hp" style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                    <input type="checkbox" id="inputDestaque" style="width:16px; height:16px; accent-color:#c9a227;">
+                                    Exibir no carrossel de destaques
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4">
+                            <button class="btn-hp-primary flex-grow-1" onclick="salvarFilme()">Inserir</button>
+                            <button class="btn-hp-secondary flex-grow-1" onclick="alterarFilme()">Alterar</button>
+                            <button class="btn-hp-danger flex-grow-1" onclick="excluirFilme()">Excluir</button>
+                            <button class="btn-hp-outline" onclick="limparFormulario()">Limpar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mb-3">
+                <span class="filmes-tag">📋 Filmes Cadastrados</span>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-10">
+                    <div class="tabela-wrapper">
+                        <table class="tabela-crud">
+                            <thead>
+                                <tr>
+                                    <th>ID</th>
+                                    <th>Título</th>
+                                    <th>Diretor</th>
+                                    <th>Ano</th>
+                                    <th>Duração</th>
+                                    <th>Destaque</th>
+                                    <th>Ação</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabelaFilmes"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer class="rodape mt-5 py-4 text-center">
+        <p class="mb-2">© 2026 Harry Potter. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="auth.js"></script>
+    <script src="js/cadastro.js"></script>
+</body>
+</html>

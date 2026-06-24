@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Personagem · Harry Potter</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/detalhes.css">
+    <link rel="stylesheet" href="css/personagem.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar navbar-expand-lg fixed-top cabecalho">
+            <div class="container">
+                <a class="navbar-brand" href="index.html">
+                    <img src="imgs/HP-logo.png" alt="Harry Potter" height="80px">
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarNav">
+                    <div class="navbar-nav me-auto">
+                        <a class="nav-link cabecalhocor" href="index.html"><strong>Início</strong></a>
+                        <a class="nav-link cabecalhocor" href="index.html#filmes"><strong>Filmes</strong></a>
+                        <a class="nav-link cabecalhocor" href="personagens.html"><strong>Personagens</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdmin" href="cadastro.html" style="display:none"><strong>Filmes (Admin)</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdminPersonagens" href="cadastro-personagens.html" style="display:none"><strong>Personagens (Admin)</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkAdminPersonagens" href="cadastro-personagens.html" style="display:none"><strong>Personagens (Admin)</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkFavoritos" href="favoritos.html" style="display:none"><strong>Favoritos</strong></a>
+                    </div>
+                    <div class="navbar-nav ms-auto align-items-center">
+                        <a class="nav-link cabecalhocor" id="linkCadastroU" href="cadastro-usuario.html"><strong>Cadastre-se</strong></a>
+                        <a class="nav-link cabecalhocor" id="linkLogin" href="login.html"><strong>Login</strong></a>
+                        <span class="nav-link" id="nomeUsuario" style="color:#c9a227;"></span>
+                        <a class="nav-link" id="linkLogout" href="#" style="display:none; color:#e55;" onclick="fazerLogout()"><strong>Sair</strong></a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+    </header>
+
+    <main class="main-content">
+        <div class="container py-5">
+
+            <a href="index.html#filmes" class="btn-voltar">← Voltar</a>
+
+            <section class="detalhe-info mt-4" id="secaoPersonagem">
+
+                <div class="row g-4">
+                    <div class="col-md-4 text-center">
+                        <img id="personagemImagem" src="" alt="" class="detalhe-poster personagem-poster"/>
+                        <div class="mt-3">
+                            <span id="personagemCasaBadge" class="casa-badge-grande"></span>
+                        </div>
+                    </div>
+
+                    <div class="col-md-8">
+
+                        <!-- Favorito -->
+                        <div class="d-flex align-items-center gap-3 mb-2">
+                            <button id="btnFavoritoPersonagem" class="btn-coracao btn-coracao-detalhe" title="Adicionar aos favoritos" style="display:none">♡</button>
+                            <span id="favoritoLabel" class="fav-label" style="display:none; font-size:0.8rem; color:#c9a227;"></span>
+                        </div>
+
+                        <h1 class="detalhe-titulo" id="personagemNome"></h1>
+
+                        <div class="detalhe-meta">
+                            <div class="detalhe-meta-item">
+                                <span class="detalhe-meta-label">🎭 Ator / Atriz</span>
+                                <span class="detalhe-meta-valor" id="personagemAtor"></span>
+                            </div>
+                            <div class="detalhe-meta-item">
+                                <span class="detalhe-meta-label">🏰 Casa</span>
+                                <span class="detalhe-meta-valor" id="personagemCasa"></span>
+                            </div>
+                            <div class="detalhe-meta-item">
+                                <span class="detalhe-meta-label">🎬 Aparece em</span>
+                                <span class="detalhe-meta-valor" id="personagemFilme"></span>
+                            </div>
+                            <div class="detalhe-meta-item">
+                                <span class="detalhe-meta-label">🪄 Varinha</span>
+                                <span class="detalhe-meta-valor" id="personagemVarinha"></span>
+                            </div>
+                        </div>
+
+                        <div class="detalhe-sinopse-box">
+                            <h5 class="detalhe-sinopse-label">Sobre o personagem</h5>
+                            <p id="personagemDescricao"></p>
+                        </div>
+
+                    </div>
+                </div>
+
+            </section>
+
+        </div>
+    </main>
+
+    <footer class="rodape mt-5 py-4 text-center">
+        <p class="mb-2">© 2026 Harry Potter. Todos os direitos reservados.</p>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/app.js"></script>
+    <script src="auth.js"></script>
+    <script src="js/detalhes-personagem.js"></script>
+</body>
+</html>
